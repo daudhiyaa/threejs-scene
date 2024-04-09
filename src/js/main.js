@@ -35,7 +35,7 @@ scene.add(box);
 
 // instance of plane
 const planeGeometry = new THREE.PlaneGeometry(30, 30);
-const planeMaterial = new THREE.MeshBasicMaterial({ color: "white", side: THREE.DoubleSide});
+const planeMaterial = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide});
 const plane = new THREE.Mesh(planeGeometry, planeMaterial);
 plane.rotation.x = -0.5 * Math.PI;
 scene.add(plane);
@@ -47,10 +47,22 @@ scene.add(gridHelper);
 
 // instance of sphereGeometry
 const sphereGeometry = new THREE.SphereGeometry(3, 32, 32);
-const sphereMaterial = new THREE.MeshBasicMaterial({ color: "blue", wireframe: false, });
+const sphereMaterial = new THREE.MeshStandardMaterial({ color: "blue", wireframe: false, });
 const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
 sphere.position.set(0, 5, 0);
 scene.add(sphere);
+
+// instance of light
+const ambientLight = new THREE.AmbientLight(0x333333);
+// scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 1);
+directionalLight.position.set(-20, 20, 0);
+scene.add(directionalLight);
+
+// instance of directional light helper
+const dLightHelper = new THREE.DirectionalLightHelper(directionalLight, 5);
+scene.add(dLightHelper);
 
 // instance of dat.gui
 const gui = new dat.GUI();
